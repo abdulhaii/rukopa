@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تاكسي ليبيا - الخريطة المباشرة</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Status Indicator -->
+    <div id="status-indicator" style="display: none;">
+        <div class="status-dot"></div>
+        <span id="status-text">متصل</span>
+    </div>
+
+    <!-- Setup Modal -->
+    <div id="modal-overlay">
+        <div class="glass-card">
+            <h1>تاكسي ليبيا 🚖</h1>
+            <p style="margin-bottom: 1.5rem; color: #94a3b8;">اختر مدينتك ودورك للبدء</p>
+
+            <div class="form-group">
+                <label for="city-select">المدينة</label>
+                <select id="city-select">
+                    <option value="tripoli">طرابلس</option>
+                    <option value="benghazi">بنغازي</option>
+                    <option value="misrata">مصراتة</option>
+                    <option value="zawiya">الزاوية</option>
+                    <option value="sebha">سبها</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="role-select">أنت</label>
+                <select id="role-select">
+                    <option value="passenger_yellow">راكب (أبحث عن تاكسي صفراء)</option>
+                    <option value="passenger_iveco">راكب (أبحث عن أفيكو)</option>
+                    <option value="driver_yellow">سائق (تاكسي صفراء)</option>
+                    <option value="driver_iveco">سائق (أفيكو)</option>
+                </select>
+            </div>
+
+            <button id="start-btn" class="btn btn-primary">دخول للخريطة</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
